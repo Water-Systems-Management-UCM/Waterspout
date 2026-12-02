@@ -488,9 +488,17 @@ class InputDataSet(RecordSet):
 
 
 class CalibrationSet(RecordSet):
+	class Meta:
+		ordering = ["id"]  # the first calibration set is an area's default, so keep the order stable
+
 	model_area = models.ForeignKey(ModelArea, on_delete=models.CASCADE, related_name="calibration_data")
+	# optional label shown when a model area has more than one calibration set (e.g. one per reference year)
+	name = models.CharField(max_length=255, null=True, blank=True)
 	record_model_name = "CalibratedParameter"
 	reverse_name = "calibration_set"
+
+	def __str__(self):
+		return f"Calibration Set {self.id} ({self.name or self.years}) for {self.model_area.name}"
 
 
 class RainfallSet(RecordSet):

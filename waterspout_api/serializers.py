@@ -286,7 +286,7 @@ class CalibrationSetSerializer(serializers.ModelSerializer):
 	#model_runs = ModelRunSerializer(read_only=True, many=True)
 
 	class Meta:
-		fields = ["id", "calibration_set"] #, "model_runs"]
+		fields = ["id", "years", "name", "calibration_set"] #, "model_runs"]
 		model = models.CalibrationSet
 
 		depth = 0
