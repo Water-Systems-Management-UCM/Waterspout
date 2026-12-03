@@ -216,8 +216,8 @@ def add_system_user_to_org(org):
     system_user.save()
 
 
-def create_base_case(organization, calibration_set, rainfall_set):
-    mr = models.ModelRun(name="Base Case",
+def create_base_case(organization, calibration_set, rainfall_set, name="Base Case"):
+    mr = models.ModelRun(name=name,
                                    organization=organization,
                                    user=get_or_create_system_user(),
                                    is_base=True,
